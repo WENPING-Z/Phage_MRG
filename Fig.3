@@ -1,0 +1,354 @@
+library(maps)
+library(ggplot2)
+library(sp)
+library(maptools)
+library(tidyverse)
+library(ggpubr)
+library(dplyr)
+library(readr)
+library(readxl)
+
+# Source data=====================================================================================
+setwd("F:/PHD/1-病毒/artical_writing/NSR送审/NSR返修/code/fig3/source_data")
+
+
+# Fig. 3A Global distribution of the MRG-carrying vOTUs===================================================
+world_vOTU <- read.csv("world_vOTU.csv")
+
+mapworld<-borders("world",regions=".", colour = "grey",fill="grey", size=0.01 )
+mp<-ggplot(data = world_vOTU)+mapworld+
+  scale_y_continuous(breaks = c(-90,-60,-30,0,30,60,90))+
+  scale_x_continuous(breaks = c(-180,-90,0,90,190))
+print(mp)
+
+class(world_vOTU$lat)
+class(world_vOTU$long)
+world_vOTU$lat <- as.numeric(world_vOTU$lat)
+world_vOTU_sorted <- world_vOTU[order(-world_vOTU$vOTU), ]
+
+mp2<- mp+ 
+  geom_point(aes(x=world_vOTU_sorted$long,  
+                 y=world_vOTU_sorted$lat, 
+                 color=world_vOTU_sorted$Habitat, 
+                 size=world_vOTU_sorted$vOTU), 
+             alpha=0.5, shape=16)+
+  scale_size("No. of MRG-carrying vOTUs",range=c(0,14))+ 
+  scale_color_manual("Habitat",  
+                     values = c("#95422f","#3176fd") ) +
+  scale_fill_manual("Habitat",
+                    values = c("#95422f","#3176fd") ) +
+  theme(legend.background = element_blank(),
+        panel.grid.major=element_blank(),
+        panel.grid.minor=element_blank(),
+        panel.background = element_rect(fill = 'white',colour = "white"),
+        axis.text.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.title.y = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks = element_blank(),
+        legend.position = "left")
+mp2 
+
+#For aesthetic reasons, zero-valued data points were excluded from the final figure.
+
+# Calculating SE===============================================================
+summarySE <- function(data=NULL, measurevar, groupvars=NULL, na.rm=FALSE,
+                      conf.interval=.95, .drop=TRUE) {
+  library(plyr)
+  
+  length2 <- function (x, na.rm=FALSE) {
+    if (na.rm) sum(!is.na(x))
+    else       length(x)
+  }
+  datac <- ddply(data, groupvars, .drop=.drop,
+                 .fun = function(xx, col) {
+                   c(N    = length2(xx[[col]], na.rm=na.rm),
+                     mean = mean   (xx[[col]], na.rm=na.rm),
+                     sd   = sd     (xx[[col]], na.rm=na.rm)
+                   )
+                 },
+                 measurevar
+  )
+  datac <- rename(datac, c("mean" = measurevar))
+  datac$se <- datac$sd / sqrt(datac$N) 
+  ciMult <- qt(conf.interval/2 + .5, datac$N-1)
+  datac$ci <- datac$se * ciMult
+  return(datac)
+}
+
+# Fig.3B  Comparison of polluted and unpolluted sites in the level of vOTU========
+cal <- read.csv("vOTU_pollut_unpollut.csv")
+cal_summary <- summarySE(cal, measurevar="total_normalized", groupvars=c("habitat"))
+fig_b_total <- ggplot(data = cal_summary,aes(x=habitat,y=total_normalized, fill = habitat))+
+  geom_bar(stat = "identity",position = "dodge") +
+  geom_point(aes(x=habitat, y=total_normalized),pch=19,position=position_dodge(0.9),size=4)+ #绘制均值为点图
+  geom_errorbar(aes(ymin = total_normalized-se, ymax=total_normalized+se), 
+                width=0.1, 
+                position=position_dodge(0.9), 
+                color="black",
+                size=1.25) +
+  scale_fill_manual(values = c('#95422f','#4383D1')) +
+  scale_color_manual(values = c('#95422f','#4383D1')) +
+  coord_cartesian(ylim = c(0,2))+
+  theme_pubr(border = T, base_size = 18,legend = "none") +
+  labs(y= "Number of detected MRG-carrying vOTUs / Gb")+
+  labs(title = "Total") +
+  theme(axis.text.x = element_blank(),
+        axis.title.x = element_blank()) 
+fig_b_total
+
+cal_summary <- summarySE(cal, measurevar="unpolluted_derived_normalized", groupvars=c("habitat"))
+fig_b_unpolluted <- ggplot(data = cal_summary,aes(x=habitat,y=unpolluted_derived_normalized, fill = habitat))+
+  geom_bar(stat = "identity",position = "dodge") +
+  geom_point(aes(x=habitat, y=unpolluted_derived_normalized),pch=19,position=position_dodge(0.9),size=4)+ #绘制均值为点图
+  geom_errorbar(aes(ymin = unpolluted_derived_normalized-se, ymax=unpolluted_derived_normalized+se), 
+                width=0.1, 
+                position=position_dodge(0.9), 
+                color="black",
+                size=1.25) +
+  scale_fill_manual(values = c('#95422f','#4383D1')) +
+  scale_color_manual(values = c('#95422f','#4383D1')) +
+  coord_cartesian(ylim = c(0,2))+
+  theme_pubr(border = T, base_size = 18,legend = "none") +
+  labs(title = "Polluted derived") +
+  theme(axis.text.x = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.title.y = element_blank()) 
+fig_b_unpolluted
+
+cal_summary <- summarySE(cal, measurevar="polluted_derived_normalized", groupvars=c("habitat"))
+fig_b_polluted <- ggplot(data = cal_summary,aes(x=habitat,y=polluted_derived_normalized, fill = habitat))+
+  geom_bar(stat = "identity",position = "dodge") +
+  geom_point(aes(x=habitat, y=polluted_derived_normalized),pch=19,position=position_dodge(0.9),size=4)+ #绘制均值为点图
+  geom_errorbar(aes(ymin = polluted_derived_normalized-se, ymax=polluted_derived_normalized+se), 
+                width=0.1, 
+                position=position_dodge(0.9), 
+                color="black",
+                size=1.25) +
+  scale_fill_manual(values = c('#95422f','#4383D1')) +
+  scale_color_manual(values = c('#95422f','#4383D1')) +
+  coord_cartesian(ylim = c(0,2))+
+  theme_pubr(border = T, base_size = 18,legend = "none") +
+  labs(title = "Unpolluted derived") +
+  theme(axis.text.x = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.title.y = element_blank()) 
+fig_b_polluted
+
+fig_b <- ggarrange(fig_b_total, fig_b_polluted, fig_b_unpolluted, nrow = 1, ncol = 3, 
+                   heights = c(1, 1, 1), align = "hv")
+fig_b
+
+# Fig.3C  Comparison of polluted and unpolluted sites in the level of MRG========
+cal <- read.csv("vOTU_pollut_unpollut.csv")
+MRG_cal_summary <- summarySE(cal, measurevar="total_MRG_nor", groupvars=c("habitat"))
+fig_c_total <- ggplot(data = MRG_cal_summary,aes(x=habitat,y=total_MRG_nor, fill = habitat))+
+  geom_bar(stat = "identity",position = "dodge") +
+  geom_point(aes(x=habitat, y=total_MRG_nor),pch=19,position=position_dodge(0.9),size=4)+ #绘制均值为点图
+  geom_errorbar(aes(ymin = total_MRG_nor-se, ymax=total_MRG_nor+se), 
+                width=0.1, 
+                position=position_dodge(0.9), 
+                color="black",
+                size=1.25) +
+  scale_fill_manual(values = c('#95422f','#4383D1')) +
+  scale_color_manual(values = c('#95422f','#4383D1')) +
+  coord_cartesian(ylim = c(0,1))+
+  labs(title = "Total") +
+  theme_pubr(border = T, base_size = 18,legend = "none") +labs(y= "Number of detected MRGs / Gb")+
+  theme(axis.text.x = element_text(vjust = 0, hjust = 0.5,angle = 0),
+        axis.title.x = element_blank()) 
+fig_c_total
+
+MRG_cal_summary <- summarySE(cal, measurevar="Polluted_derived_MRG_nor", groupvars=c("habitat"))
+fig_c_polluted <- ggplot(data = MRG_cal_summary,aes(x=habitat,y=Polluted_derived_MRG_nor, fill = habitat))+
+  geom_bar(stat = "identity",position = "dodge") +
+  geom_point(aes(x=habitat, y=Polluted_derived_MRG_nor),pch=19,position=position_dodge(0.9),size=4)+ #绘制均值为点图
+  geom_errorbar(aes(ymin = Polluted_derived_MRG_nor-se, ymax=Polluted_derived_MRG_nor+se), 
+                width=0.1, 
+                position=position_dodge(0.9), 
+                color="black",
+                size=1.25) +
+  scale_fill_manual(values = c('#95422f','#4383D1')) +
+  scale_color_manual(values = c('#95422f','#4383D1')) +
+  coord_cartesian(ylim = c(0,1))+
+  labs(title = "Polluted derived") +
+  theme_pubr(border = T, base_size = 18,legend = "none") +
+  theme(axis.text.x = element_text(vjust = 0, hjust = 0.5,angle = 0),
+        axis.text.y = element_blank(),
+        axis.title.y = element_blank(),
+        axis.title.x = element_blank()) 
+fig_c_polluted
+
+MRG_cal_summary <- summarySE(cal, measurevar="Unpolluted_derived_MRG_nor", groupvars=c("habitat"))
+fig_c_unpolluted <- ggplot(data = MRG_cal_summary,aes(x=habitat,y=Unpolluted_derived_MRG_nor, fill = habitat))+
+  geom_bar(stat = "identity",position = "dodge") +
+  geom_point(aes(x=habitat, y=Unpolluted_derived_MRG_nor),pch=19,position=position_dodge(0.9),size=4)+ #绘制均值为点图
+  geom_errorbar(aes(ymin = Unpolluted_derived_MRG_nor-se, ymax=Unpolluted_derived_MRG_nor+se), 
+                width=0.1, 
+                position=position_dodge(0.9), 
+                color="black",
+                size=1.25) +
+  scale_fill_manual(values = c('#95422f','#4383D1')) +
+  scale_color_manual(values = c('#95422f','#4383D1')) +
+  coord_cartesian(ylim = c(0,1))+
+  labs(title = "Unpolluted derived") +
+  theme_pubr(border = T, base_size = 18,legend = "none") +
+  theme(axis.text.x = element_text(vjust = 0, hjust = 0.5,angle = 0),
+        axis.text.y = element_blank(),
+        axis.title.y = element_blank(),
+        axis.title.x = element_blank()) 
+fig_c_unpolluted
+
+fig_c <- ggarrange(fig_c_total, fig_c_polluted, fig_c_unpolluted, nrow = 1, ncol = 3, 
+                   heights = c(1, 1, 1), align = "hv")
+fig_c
+
+
+fig_bc <- ggarrange(fig_b, fig_c, nrow = 2, ncol = 1,
+                    heights = c(1, 1, 1), align = "hv")
+fig_bc
+
+
+
+# Fig. 3D Diversity of detected viral MRGs===========================================================
+As <- read.csv("MRG_As.csv")
+P_As <- ggplot(As, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6, alpha=1) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c("#4383D1","#95422f"))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,200))+
+  labs(y= "Number of detected sites")+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 25, color = "black", face = "italic", angle = 25, hjust = 1), 
+        axis.text.y = element_text(size = 20, color = "black"),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_As
+
+Cu <- read.csv("MRG_Cu.csv")
+P_Cu <- ggplot(Cu, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6, alpha=1) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c("#4383D1","#95422f"))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,200))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 25, color = "black", face = "italic",angle = 25, hjust = 1), 
+        axis.text.y = element_blank(),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_Cu
+
+Multi <- read.csv("MRG_Multi.csv")
+P_Multi <- ggplot(Multi, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6, alpha=1) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c("#4383D1","#95422f"))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,200))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 25, color = "black", face = "italic",angle = 25, hjust = 1), 
+        axis.text.y = element_blank(),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_Multi
+
+Hg <- read.csv("MRG_Hg.csv")
+P_Hg <- ggplot(Hg, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6, alpha=1) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c("#4383D1","#95422f"))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,200))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 25, color = "black", face = "italic",angle = 25, hjust = 1), 
+        axis.text.y = element_blank(),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_Hg
+
+Cr <- read.csv("MRG_Cr.csv")
+P_Cr <- ggplot(Cr, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6, alpha=1) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c("#4383D1","#95422f"))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,200))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 25, color = "black", face = "italic",angle = 25, hjust = 1), 
+        axis.text.y = element_blank(),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_Cr
+
+Zn <- read.csv("MRG_Zn.csv")
+P_Zn <- ggplot(Zn, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6, alpha=1) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c("#4383D1","#95422f"))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,180))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 25, color = "black", face = "italic",angle = 25, hjust = 1), 
+        axis.text.y = element_blank(),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_Zn
+
+
+P_diversity <- ggarrange(P_As, P_Cr, P_Cu, P_Hg, P_Multi, P_Zn, nrow = 1, ncol = 6, 
+                         widths = c(1.8, 0.5, 1.2, 0.5, 1.8, 0.5), align = "h")
+P_diversity
+
+
+# Fig. 3E Relative abundances of metal resistance kinds in different habitat types======================
+pie_metal_cov <- read.csv("pie_metal_cov.csv")
+P_metal <- ggplot(pie_metal_cov) + 
+  geom_bar(aes(x = x,  weight = percentage, fill = type)) +
+  scale_fill_manual(values = c("#9071D1","#3bf9ed","#EF7B7B","#FED07B", "#c3d6f2","#90E767")) +
+  coord_polar("y", start = 0) +
+  labs(x = "", y = "") +
+  theme_void() +
+  theme(axis.text = element_blank(),
+        legend.title = element_blank(),
+        legend.position = "bottom")
+P_metal
+
+pie_unpolluted_cov <- read.csv("pie_unpolluted_cov.csv")
+P_un <- ggplot(pie_unpolluted_cov) + 
+  geom_bar(aes(x = x,  weight = percentage, fill = type)) +
+  scale_fill_manual(values = c("#9071D1","#3bf9ed","#EF7B7B","#FED07B", "#c3d6f2","#90E767")) +
+  coord_polar("y", start = 0) +
+  labs(x = "", y = "") +
+  theme_void() +
+  theme(axis.text = element_blank(),
+        legend.title = element_blank(),
+        legend.position = "NULL")
+P_un
+
+pie_sum <- ggarrange(P_metal, P_un,
+                     nrow = 1, ncol = 2, align = "v", heights = c(1,1))
+pie_sum
+
+# All raw images generated by R and Vector NTI were ultimately polished in Adobe Illustrator.
