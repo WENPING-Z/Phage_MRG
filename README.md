@@ -13,4 +13,4 @@ Fig.3: Plotting script for main Figure 3.
 Fig.4: Plotting script for main Figure 4.
 Fig.5: Plotting script for main Figure 5.
 
-The test data are stored in the data directory.
+The data are stored in the data directory.
