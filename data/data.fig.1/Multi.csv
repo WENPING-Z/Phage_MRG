@@ -1,0 +1,26 @@
+,gene_name,type,habitat,count
+1,czrA,Multi,Farmland,0
+2,czrA,Multi,Forest,0
+3,czrA,Multi,Grassland,0
+4,czrA,Multi,Gobi,0
+5,czrA,Multi,Mine wasteland,1
+6,dmeF,Multi,Farmland,0
+7,dmeF,Multi,Forest,0
+8,dmeF,Multi,Grassland,0
+9,dmeF,Multi,Gobi,0
+10,dmeF,Multi,Mine wasteland,2
+11,fptA,Multi,Farmland,0
+12,fptA,Multi,Forest,0
+13,fptA,Multi,Grassland,0
+14,fptA,Multi,Gobi,0
+15,fptA,Multi,Mine wasteland,1
+16,irlR,Multi,Farmland,0
+17,irlR,Multi,Forest,2
+18,irlR,Multi,Grassland,0
+19,irlR,Multi,Gobi,0
+20,irlR,Multi,Mine wasteland,1
+21,ruvBM,Multi,Farmland,0
+22,ruvBM,Multi,Forest,1
+23,ruvBM,Multi,Grassland,0
+24,ruvBM,Multi,Gobi,0
+25,ruvBM,Multi,Mine wasteland,0
