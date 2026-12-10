@@ -1,5 +1,4 @@
-# Phage_MRG
-Virus-encoded metal resistance in soil microbial communities
+# Virus-encoded metal resistance in soil microbial communities
 
 # Detailed description of the uploaded data:
 (1) 27_MRG_vOTU.fa: the nucleotide sequences of 27 viral sequences identified in the study that carry MRGs; 
