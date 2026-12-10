@@ -1,0 +1,130 @@
+library(ggplot2)
+library(ggpubr)
+library(ggbreak)
+
+
+# Source data=====================================================================================
+setwd("F:/PHD/1-病毒/artical_writing/NSR送审/NSR返修/code/fig5/source_data")
+
+
+# Fig. 5A Pie charts==============================================================================
+fa <- read.csv("fa.csv")
+P_fa <- ggplot(fa) + 
+  geom_bar(aes(x = x,  weight = percentage, fill = type)) +
+  scale_fill_manual(values = c( "#6D3750", "#BDA5AB")) +
+  coord_polar("y", start = 0) +
+  labs(x = "", y = "") +
+  theme_void() +
+  theme(axis.text = element_blank(),
+        legend.title = element_blank(),
+        legend.position = "NULL")
+P_fa
+
+fo <- read.csv("fo.csv")
+P_fo <- ggplot(fo) + 
+  geom_bar(aes(x = x,  weight = percentage, fill = type)) +
+  scale_fill_manual(values = c( "#6D3750", "#BDA5AB")) +
+  coord_polar("y", start = 0) +
+  labs(x = "", y = "") +
+  theme_void() +
+  theme(axis.text = element_blank(),
+        legend.title = element_blank(),
+        legend.position = "NULL")
+P_fo
+
+paddy <- read.csv("paddy.csv")
+P_paddy <- ggplot(paddy) + 
+  geom_bar(aes(x = x,  weight = percentage, fill = type)) +
+  scale_fill_manual(values = c( "#6D3750", "#BDA5AB")) +
+  coord_polar("y", start = 0) +
+  labs(x = "", y = "") +
+  theme_void() +
+  theme(axis.text = element_blank(),
+        legend.title = element_blank(),
+        legend.position = "NULL")
+P_paddy
+
+tailings <- read.csv("tailings.csv")
+P_T <- ggplot(tailings) + 
+  geom_bar(aes(x = x,  weight = percentage, fill = type)) +
+  scale_fill_manual(values = c( "#6D3750", "#BDA5AB")) +
+  coord_polar("y", start = 0) +
+  labs(x = "", y = "") +
+  theme_void() +
+  theme(axis.text = element_blank(),
+        legend.title = element_blank(),
+        legend.position = "NULL")
+P_T
+
+P_A <- ggarrange(P_fa, P_fo, P_paddy, P_T,
+                 nrow = 1, ncol = 4, align = "h", widths = c(1,1,1,1))
+
+P_A
+
+
+# Fig. 5B No. of transcribed viral MRGs===========================================================
+sumup_diversity <- read.csv("sumup_diversity.csv")
+P_B <- ggplot(sumup_diversity, aes(x = ecotype, weight = expressed.count, fill = MRG_type)) +
+  geom_bar(position = 'stack', width = 0.6) +
+  scale_fill_manual(values =  rev(c("#c3d6f2", "#FED07B" ,"#EF7B7B","#745D78","#9071D1"))) +
+  labs(x = NULL, y = "No. of transcribed viral MRGs") +
+  coord_cartesian(ylim = c(0,20))+
+  scale_y_continuous(breaks = c(0,5,10,15,20))+
+  theme_bw()+
+  theme(panel.grid = element_blank()) +
+  theme(axis.text.x = element_text(size = 22, color = "black", face = "bold"), 
+        axis.text.y = element_text(size = 18, color = "black"),
+        axis.title.y = element_text(size = 22, face = "bold"),
+        legend.title = element_text(size = 22, face = "bold"), 
+        legend.position = "bottom",
+        legend.text = element_text(size = 18))
+P_B
+
+
+# Fig. 5C RPKM of transcribed viral MRG=========================================================
+sumup_rpkm <- read.csv("sumup_rpkm.csv")
+P_C <- ggplot(sumup_rpkm, aes(x = ecotype, weight = RPKM, fill = MRG_type)) +
+  geom_bar(position = 'stack', width = 0.6) +
+  scale_fill_manual(values =  rev(c("#c3d6f2", "#FED07B" ,"#EF7B7B","#745D78","#9071D1"))) +
+  labs(x = NULL, y = "RPKM of transcribed viral MRGs") +
+  coord_cartesian(ylim = c(0,250))+
+  scale_y_continuous(breaks = c(0,50,100,150,200,250))+
+  theme_bw()+
+  theme(panel.grid = element_blank()) +
+  theme(axis.text.x = element_text(size = 22, color = "black", face = "bold"), 
+        axis.text.y = element_text(size = 18, color = "black"),
+        axis.title.y = element_text(size = 22, face = "bold"),
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_blank())
+P_C
+
+
+# Fig. 5D Transcript ratios of phage:host pairs================================================
+phage_host_ratio <- read.csv("phage_host_ratio.csv") 
+P_D <- ggboxplot(data = phage_host_ratio, 
+                     x="ecotype", y="ratio", fill = "MRG_type", width = 0, size = 0, outlier.shape = NA) +
+  geom_jitter(aes(x=ecotype, y=ratio, color=MRG_type), width = 0.15, size=5, alpha=0.8) + 
+  scale_fill_manual(values = c("#9071D1","#EF7B7B", "#FED07B","#c3d6f2")) +
+  scale_color_manual(values = c("#9071D1","#EF7B7B", "#FED07B","#c3d6f2" )) +
+  scale_y_continuous(limits = c(-1, 45))+
+  geom_hline(aes(yintercept=1),colour="#990000", linetype="dashed")+
+  labs(x = NULL, y = "Transcript ratio of phage : host MRG pairs") +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  theme(axis.text.x = element_text(size = 22, color = "black", face = "bold"), 
+        axis.text.y = element_text(size = 18, color = "black"),
+        axis.title = element_text(size = 25, face = "bold") ,
+        axis.title.y.left = element_text(size = 22, face = "bold"),
+        legend.title =  element_text(size = 22, face = "bold"), 
+        legend.text = element_text(size = 18),
+        legend.position = "bottom")
+P_D  
+
+P_D_break = P_D +
+  scale_y_break(c(8,12),space=0.3,scales = 0.3,expand=expansion(add = c(0, 2)))+ 
+  scale_y_break(c(28,35),space=0.3,scales = 0.1,expand=expansion(add = c(0, 2)))
+P_D_break
+
+# All raw images generated by R and Vector NTI were ultimately polished in Adobe Illustrator.
+
