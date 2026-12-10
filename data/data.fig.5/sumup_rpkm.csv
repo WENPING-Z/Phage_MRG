@@ -1,0 +1,21 @@
+﻿ecotype,MRG_type,RPKM
+Farmland,As,130.4785
+Farmland,Cu,22.54898224
+Farmland,Hg,0.5225
+Farmland,Multi,14.9448
+Farmland,Cr,17.06418764
+Forest,As,98.0114
+Forest,Cu,8.278963759
+Forest,Hg,0
+Forest,Multi,25.7403
+Forest,Cr,4.203169082
+Paddy soil,As,149.5917
+Paddy soil,Cu,7.674152939
+Paddy soil,Hg,0
+Paddy soil,Multi,8.5073
+Paddy soil,Cr,1.749860339
+Tailings,As,137.9877
+Tailings,Cu,23.0296805
+Tailings,Hg,3.3738
+Tailings,Multi,30.8634
+Tailings,Cr,2.53091914

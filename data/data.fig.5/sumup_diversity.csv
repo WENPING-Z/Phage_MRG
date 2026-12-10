@@ -1,0 +1,21 @@
+﻿ecotype,MRG_type,all-count,non_expressed,expressed-count
+Farmland,As,4,1,3
+Farmland,Cu,9,4,5
+Farmland,Hg,2,1,1
+Farmland,Multi,8,2,6
+Farmland,Cr,1,0,1
+Forest,As,4,1,3
+Forest,Cu,9,6,3
+Forest,Hg,2,2,0
+Forest,Multi,8,3,5
+Forest,Cr,1,0,1
+Paddy soil,As,4,1,3
+Paddy soil,Cu,9,4,5
+Paddy soil,Hg,2,2,0
+Paddy soil,Multi,8,4,4
+Paddy soil,Cr,1,0,1
+Tailings,As,4,1,3
+Tailings,Cu,9,4,5
+Tailings,Hg,2,0,2
+Tailings,Multi,8,2,6
+Tailings,Cr,1,0,1
