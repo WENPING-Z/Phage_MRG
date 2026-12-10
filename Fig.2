@@ -1,0 +1,281 @@
+library(ggplot2) 
+library(tidyverse)
+library(ggpubr)
+library(plyr)
+library(dplyr)
+
+
+# Source data=====================================================================================
+setwd("F:/PHD/1-病毒/artical_writing/NSR送审/NSR返修/code/fig2/source_data")
+
+
+# SD calculation==================================================================================
+data_summary <- function(data, varname, groupnames){
+  require(plyr)
+  require(dplyr)
+  summary_func <- function(x, col){
+    c(mean = mean(x[[col]], na.rm=TRUE),
+      sd = sd(x[[col]], na.rm=TRUE))
+  }
+  data_sum <- ddply(data, groupnames, .fun=summary_func, varname)
+  colnames(data_sum)[colnames(data_sum) == "mean"] <- varname
+  return(data_sum)
+}
+
+
+# Fig. 2A-F Growing curves and MIC of merA========================================================
+dfA <- read.csv("0uM_merA.csv")
+dfA$Sample <- as.factor(dfA$Sample) 
+dfA2 <- data_summary(dfA, varname="OD600", groupnames=c("Time", "Sample")) 
+p_A <- ggplot(dfA2, aes(x=Time, y=OD600, group=Sample, color=Sample)) + 
+  geom_line(linewidth=1.5) + 
+  geom_point(size=4)+ 
+  geom_errorbar(aes(ymin=OD600-sd, ymax=OD600+sd), width=0.5, linewidth=0.8, position=position_dodge(0.05)) +
+  scale_color_manual(values = c('#5E5E66','#F28248','#6E95FF')) +
+  labs(title = "0 uM HgCl2")+
+  coord_cartesian(ylim = c(0,1.5))+
+  theme_bw()+
+  theme(panel.grid = element_blank())+
+  theme(axis.text.x = element_text(size = 18, vjust = 1),
+        axis.text.y = element_text(size = 15),
+        axis.title.y = element_text(size = 20),
+        axis.title.x = element_text(size = 20),
+        axis.title = element_text(size = 30),
+        legend.text = element_text(size=18),
+        legend.title = element_text(size=20), 
+        legend.position = "bottom")
+p_A
+
+dfB <- read.csv("7uM_merA.csv")
+dfB$Sample <- as.factor(dfB$Sample) 
+dfB2 <- data_summary(dfB, varname="OD600", groupnames=c("Time", "Sample")) 
+p_B <- ggplot(dfB2, aes(x=Time, y=OD600, group=Sample, color=Sample)) + 
+  geom_line(linewidth=1.5) + 
+  geom_point(size=4)+ 
+  geom_errorbar(aes(ymin=OD600-sd, ymax=OD600+sd), width=0.5, linewidth=0.8, position=position_dodge(0.05)) +
+  scale_color_manual(values = c('#5E5E66','#F28248','#6E95FF')) +
+  labs(title = "7 uM HgCl2")+
+  coord_cartesian(ylim = c(0,1.5))+
+  theme_bw()+
+  theme(panel.grid = element_blank())+
+  theme(axis.text.x = element_text(size = 18, vjust = 1),
+        axis.text.y = element_text(size = 15),
+        axis.title.y = element_text(size = 20),
+        axis.title.x = element_text(size = 20),
+        axis.title = element_text(size = 30),
+        legend.title = element_blank(), 
+        legend.position = "NULL")
+p_B
+
+dfC <- read.csv("28uM_merA.csv")
+dfC$Sample <- as.factor(dfC$Sample) 
+dfC2 <- data_summary(dfC, varname="OD600", groupnames=c("Time", "Sample")) 
+p_C <- ggplot(dfC2, aes(x=Time, y=OD600, group=Sample, color=Sample)) + 
+  geom_line(linewidth=1.5) + 
+  geom_point(size=4)+ 
+  geom_errorbar(aes(ymin=OD600-sd, ymax=OD600+sd), width=0.5, linewidth=0.8, position=position_dodge(0.05)) +
+  scale_color_manual(values = c('#5E5E66','#F28248','#6E95FF')) +
+  labs(title = "28 uM HgCl2")+
+  coord_cartesian(ylim = c(0,1.5))+
+  theme_bw()+
+  theme(panel.grid = element_blank())+
+  theme(axis.text.x = element_text(size = 18, vjust = 1),
+        axis.text.y = element_text(size = 15),
+        axis.title.y = element_text(size = 20),
+        axis.title.x = element_text(size = 20),
+        axis.title = element_text(size = 30),
+        legend.title = element_blank(), 
+        legend.position = "NULL")
+p_C
+
+dfD <- read.csv("56uM_merA.csv")
+dfD$Sample <- as.factor(dfD$Sample) 
+dfD2 <- data_summary(dfD, varname="OD600", groupnames=c("Time", "Sample")) 
+p_D <- ggplot(dfD2, aes(x=Time, y=OD600, group=Sample, color=Sample)) + 
+  geom_line(linewidth=1.5) + 
+  geom_point(size=4)+ 
+  geom_errorbar(aes(ymin=OD600-sd, ymax=OD600+sd), width=0.5, linewidth=0.8, position=position_dodge(0.05)) +
+  scale_color_manual(values = c('#5E5E66','#F28248','#6E95FF')) +
+  labs(title = "56 uM HgCl2")+
+  coord_cartesian(ylim = c(0,1.5))+
+  theme_bw()+
+  theme(panel.grid = element_blank())+
+  theme(axis.text.x = element_text(size = 18, vjust = 1),
+        axis.text.y = element_text(size = 15),
+        axis.title.y = element_text(size = 20),
+        axis.title.x = element_text(size = 20),
+        axis.title = element_text(size = 30),
+        legend.title = element_blank(), 
+        legend.position = "NULL")
+p_D
+
+dfE <- read.csv("112uM_merA.csv")
+dfE$Sample <- as.factor(dfE$Sample) 
+dfE2 <- data_summary(dfE, varname="OD600", groupnames=c("Time", "Sample")) 
+p_E <- ggplot(dfE2, aes(x=Time, y=OD600, group=Sample, color=Sample)) + 
+  geom_line(linewidth=1.5) + 
+  geom_point(size=4)+ 
+  geom_errorbar(aes(ymin=OD600-sd, ymax=OD600+sd), width=0.5, linewidth=0.8, position=position_dodge(0.05)) +
+  scale_color_manual(values = c('#5E5E66','#F28248','#6E95FF')) +
+  labs(title = "112 uM HgCl2")+
+  coord_cartesian(ylim = c(0,1.5))+
+  theme_bw()+
+  theme(panel.grid = element_blank())+
+  theme(axis.text.x = element_text(size = 18, vjust = 1),
+        axis.text.y = element_text(size = 15),
+        axis.title.y = element_text(size = 20),
+        axis.title.x = element_text(size = 20),
+        axis.title = element_text(size = 30),
+        legend.title = element_blank(), 
+        legend.position = "NULL")
+p_E
+
+
+MIC_merA <- read.csv("MIC_merA.csv")
+p_F <- ggplot(MIC_merA, aes(x = type, weight = count, fill = type)) +
+  geom_bar(position = 'stack', width = 0.6) +
+  scale_fill_manual(values = rev(c('#6E95FF','#F28248','#5E5E66'))) +
+  labs(x = NULL, y = "MIC of HgCl2 (uM)") +
+  coord_cartesian(ylim = c(0,115))+
+  theme_bw()+
+  theme(panel.grid = element_blank())+
+  theme(axis.text.x = element_text(size = 18, color = "black"), 
+        axis.text.y = element_text(size = 16, color = "black"),
+        axis.title.y = element_text(size = 20), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+p_F
+
+p_A_F <- ggarrange(p_A, p_B, p_C, p_D, p_E, p_F,
+                     nrow = 1, ncol = 6, align = "hv", widths = c(1,1,1,1,1,1))
+p_A_F
+
+# Fig. 2G-L Growing curves and MIC of merA========================================================
+MIC_G2alt <- read_excel("formal_data_G2alt.xlsx", sheet="Sheet2")
+pL <- ggplot(MIC_G2alt, aes(x = type, weight = count, fill = type)) +
+  geom_bar(position = 'stack', width = 0.6) +
+  scale_fill_manual(values = rev(c('#33BDDB','#EFBD44','#D66490','#999999'))) +
+  labs(x = NULL, y = "MIC of AlC6H5O7 (mM)") +
+  coord_cartesian(ylim = c(0,15))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_blank(), axis.line = element_line(colour = 'black'))+
+  theme(axis.text.x = element_text(size = 18, color = "black"), 
+        axis.text.y = element_text(size = 16, color = "black"),
+        axis.title.y = element_text(size = 20), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+pL
+
+all_data <- read_excel("formal_data_G2alt.xlsx", sheet="Sheet1")
+
+df <- all_data %>% filter(conc==0)
+df$sample <- as.factor(df$sample)
+df2 <- data_summary(df, varname="OD600", groupnames=c("Time", "sample")) 
+pG <- ggplot(df2, aes(x=Time, y=OD600, group=sample, color=sample)) + 
+  geom_line(linewidth=1.5) + 
+  geom_point(size=4)+ 
+  geom_errorbar(aes(ymin=OD600-sd, ymax=OD600+sd), width=0.5, linewidth=0.8, position=position_dodge(0.05)) +
+  scale_color_manual(values = c('#999999','#D66490','#EFBD44','#33BDDB')) +
+  labs(title = "0 mM")+
+  coord_cartesian(ylim = c(0,2.0))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_blank(), axis.line = element_line(colour = 'black'))+
+  theme(axis.text.x = element_text(size = 18, vjust = 1),
+        axis.text.y = element_text(size = 15),
+        axis.title.y = element_text(size = 20),
+        axis.title.x = element_text(size = 20),
+        axis.title = element_text(size = 30),
+        legend.text = element_text(size=18),
+        legend.title = element_text(size=20), 
+        legend.position = "bottom")
+pG
+
+
+df <- all_data %>% filter(conc==4.8)
+df$sample <- as.factor(df$sample)
+df2 <- data_summary(df, varname="OD600", groupnames=c("Time", "sample")) 
+pH <- ggplot(df2, aes(x=Time, y=OD600, group=sample, color=sample)) + 
+  geom_line(linewidth=1.5) + 
+  geom_point(size=4)+ 
+  geom_errorbar(aes(ymin=OD600-sd, ymax=OD600+sd), width=0.5, linewidth=0.8, position=position_dodge(0.05)) +
+  scale_color_manual(values = c('#999999','#D66490','#EFBD44','#33BDDB')) +
+  labs(title = "4.8 mM")+
+  coord_cartesian(ylim = c(0,2.0))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_blank(), axis.line = element_line(colour = 'black'))+
+  theme(axis.text.x = element_text(size = 18, vjust = 1),
+        axis.text.y = element_text(size = 15),
+        axis.title.y = element_text(size = 20),
+        axis.title.x = element_text(size = 20),
+        axis.title = element_text(size = 30),
+        legend.position = "null")
+pH
+
+df <- all_data %>% filter(conc==7.2)
+df$sample <- as.factor(df$sample)
+df2 <- data_summary(df, varname="OD600", groupnames=c("Time", "sample")) 
+pI <- ggplot(df2, aes(x=Time, y=OD600, group=sample, color=sample)) + 
+  geom_line(linewidth=1.5) + 
+  geom_point(size=4)+ 
+  geom_errorbar(aes(ymin=OD600-sd, ymax=OD600+sd), width=0.5, linewidth=0.8, position=position_dodge(0.05)) +
+  scale_color_manual(values = c('#999999','#D66490','#EFBD44','#33BDDB')) +
+  labs(title = "7.2 mM")+
+  coord_cartesian(ylim = c(0,2.0))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_blank(), axis.line = element_line(colour = 'black'))+
+  theme(axis.text.x = element_text(size = 18, vjust = 1),
+        axis.text.y = element_text(size = 15),
+        axis.title.y = element_text(size = 20),
+        axis.title.x = element_text(size = 20),
+        axis.title = element_text(size = 30),
+        legend.position = "null")
+pI
+
+df <- all_data %>% filter(conc==8.8)
+df$sample <- as.factor(df$sample)
+df2 <- data_summary(df, varname="OD600", groupnames=c("Time", "sample")) 
+pJ <- ggplot(df2, aes(x=Time, y=OD600, group=sample, color=sample)) + 
+  geom_line(linewidth=1.5) + 
+  geom_point(size=4)+ 
+  geom_errorbar(aes(ymin=OD600-sd, ymax=OD600+sd), width=0.5, linewidth=0.8, position=position_dodge(0.05)) +
+  scale_color_manual(values = c('#999999','#D66490','#EFBD44','#33BDDB')) +
+  labs(title = "8.8 mM")+
+  coord_cartesian(ylim = c(0,2.0))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_blank(), axis.line = element_line(colour = 'black'))+
+  theme(axis.text.x = element_text(size = 18, vjust = 1),
+        axis.text.y = element_text(size = 15),
+        axis.title.y = element_text(size = 20),
+        axis.title.x = element_text(size = 20),
+        axis.title = element_text(size = 30),
+        legend.position = "null")
+pJ
+
+df <- all_data %>% filter(conc==9.6)
+df$sample <- as.factor(df$sample)
+df2 <- data_summary(df, varname="OD600", groupnames=c("Time", "sample")) 
+pK <- ggplot(df2, aes(x=Time, y=OD600, group=sample, color=sample)) + 
+  geom_line(linewidth=1.5) + 
+  geom_point(size=4)+ 
+  geom_errorbar(aes(ymin=OD600-sd, ymax=OD600+sd), width=0.5, linewidth=0.8, position=position_dodge(0.05)) +
+  scale_color_manual(values = c('#999999','#D66490','#EFBD44','#33BDDB')) +
+  labs(title = "9.6 mM")+
+  coord_cartesian(ylim = c(0,2.0))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_blank(), axis.line = element_line(colour = 'black'))+
+  theme(axis.text.x = element_text(size = 18, vjust = 1),
+        axis.text.y = element_text(size = 15),
+        axis.title.y = element_text(size = 20),
+        axis.title.x = element_text(size = 20),
+        axis.title = element_text(size = 30),
+        legend.position = "null")
+pK
+
+p_G_L <- ggarrange(pG, pH, pI, pJ, pK, pL,
+                     widths=c(1, 1, 1,1,1,1), nrow = 1, ncol = 6, align = "hv")
+p_G_L
+
+
+# All raw images generated by R and Vector NTI were ultimately polished in Adobe Illustrator.
