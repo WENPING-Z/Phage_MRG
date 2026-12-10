@@ -3,7 +3,7 @@ library(readxl)
 library(tidyverse)
 
 # Source data=====================================================================================
-setwd("./data/")
+setwd("./data/data.TImetal")
 
 metal_index <- read.csv("metal_conc.csv", row.names = 1)
 
