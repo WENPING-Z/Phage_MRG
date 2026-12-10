@@ -1,0 +1,401 @@
+﻿Time,Sample,OD600
+0,merA_28,0.1198
+0,merA_28,0.1157
+0,merA_28,0.1096
+0,merA_28,0.1099
+0,merA_ref,0.1031
+0,merA_ref,0.111
+0,merA_ref,0.0876
+0,merA_ref,0.0842
+0,Empty vector,0.1054
+0,Empty vector,0.1041
+0,Empty vector,0.1053
+0,Empty vector,0.1042
+0,Empty vector,0.1046
+0,Empty vector,0.1081
+0,Empty vector,0.105
+0,Empty vector,0.1036
+1,merA_28,0.2265
+1,merA_28,0.2168
+1,merA_28,0.201
+1,merA_28,0.2123
+1,merA_ref,0.1997
+1,merA_ref,0.2176
+1,merA_ref,0.1539
+1,merA_ref,0.1487
+1,Empty vector,0.0971
+1,Empty vector,0.0965
+1,Empty vector,0.0968
+1,Empty vector,0.0963
+1,Empty vector,0.0961
+1,Empty vector,0.1043
+1,Empty vector,0.0966
+1,Empty vector,0.095
+2,merA_28,0.2808
+2,merA_28,0.2613
+2,merA_28,0.2369
+2,merA_28,0.2629
+2,merA_ref,0.2382
+2,merA_ref,0.2735
+2,merA_ref,0.1846
+2,merA_ref,0.2181
+2,Empty vector,0.0991
+2,Empty vector,0.0947
+2,Empty vector,0.0952
+2,Empty vector,0.0951
+2,Empty vector,0.0961
+2,Empty vector,0.1094
+2,Empty vector,0.0951
+2,Empty vector,0.0972
+3,merA_28,0.302
+3,merA_28,0.2678
+3,merA_28,0.2365
+3,merA_28,0.2714
+3,merA_ref,0.2444
+3,merA_ref,0.2967
+3,merA_ref,0.1807
+3,merA_ref,0.3235
+3,Empty vector,0.098
+3,Empty vector,0.0934
+3,Empty vector,0.0941
+3,Empty vector,0.0946
+3,Empty vector,0.0953
+3,Empty vector,0.1021
+3,Empty vector,0.0945
+3,Empty vector,0.0973
+4,merA_28,0.315
+4,merA_28,0.2651
+4,merA_28,0.2361
+4,merA_28,0.2806
+4,merA_ref,0.255
+4,merA_ref,0.3124
+4,merA_ref,0.1784
+4,merA_ref,0.4254
+4,Empty vector,0.0966
+4,Empty vector,0.0928
+4,Empty vector,0.0973
+4,Empty vector,0.0998
+4,Empty vector,0.0953
+4,Empty vector,0.1003
+4,Empty vector,0.0935
+4,Empty vector,0.0967
+5,merA_28,0.3426
+5,merA_28,0.2767
+5,merA_28,0.2323
+5,merA_28,0.305
+5,merA_ref,0.2695
+5,merA_ref,0.3783
+5,merA_ref,0.1596
+5,merA_ref,0.5117
+5,Empty vector,0.095
+5,Empty vector,0.0917
+5,Empty vector,0.0958
+5,Empty vector,0.0929
+5,Empty vector,0.094
+5,Empty vector,0.1119
+5,Empty vector,0.0931
+5,Empty vector,0.0946
+6,merA_28,0.4064
+6,merA_28,0.2818
+6,merA_28,0.2253
+6,merA_28,0.3236
+6,merA_ref,0.2712
+6,merA_ref,0.4881
+6,merA_ref,0.1508
+6,merA_ref,0.6447
+6,Empty vector,0.0953
+6,Empty vector,0.091
+6,Empty vector,0.0951
+6,Empty vector,0.0922
+6,Empty vector,0.0934
+6,Empty vector,0.097
+6,Empty vector,0.092
+6,Empty vector,0.0939
+7,merA_28,0.4656
+7,merA_28,0.2924
+7,merA_28,0.2361
+7,merA_28,0.332
+7,merA_ref,0.2757
+7,merA_ref,0.5218
+7,merA_ref,0.1527
+7,merA_ref,0.5939
+7,Empty vector,0.0952
+7,Empty vector,0.0918
+7,Empty vector,0.0954
+7,Empty vector,0.0925
+7,Empty vector,0.0937
+7,Empty vector,0.0961
+7,Empty vector,0.0934
+7,Empty vector,0.094
+8,merA_28,0.5224
+8,merA_28,0.3042
+8,merA_28,0.2385
+8,merA_28,0.3793
+8,merA_ref,0.316
+8,merA_ref,0.5841
+8,merA_ref,0.1591
+8,merA_ref,0.5455
+8,Empty vector,0.0936
+8,Empty vector,0.0898
+8,Empty vector,0.0944
+8,Empty vector,0.0917
+8,Empty vector,0.0919
+8,Empty vector,0.094
+8,Empty vector,0.0917
+8,Empty vector,0.0926
+9,merA_28,0.5838
+9,merA_28,0.3296
+9,merA_28,0.2473
+9,merA_28,0.432
+9,merA_ref,0.3733
+9,merA_ref,0.6338
+9,merA_ref,0.188
+9,merA_ref,0.5202
+9,Empty vector,0.093
+9,Empty vector,0.0897
+9,Empty vector,0.0942
+9,Empty vector,0.0919
+9,Empty vector,0.0912
+9,Empty vector,0.0946
+9,Empty vector,0.0911
+9,Empty vector,0.0924
+10,merA_28,0.6714
+10,merA_28,0.3899
+10,merA_28,0.2558
+10,merA_28,0.5119
+10,merA_ref,0.4503
+10,merA_ref,0.7002
+10,merA_ref,0.1972
+10,merA_ref,0.5786
+10,Empty vector,0.0923
+10,Empty vector,0.0893
+10,Empty vector,0.0935
+10,Empty vector,0.0917
+10,Empty vector,0.0902
+10,Empty vector,0.0925
+10,Empty vector,0.0901
+10,Empty vector,0.0903
+11,merA_28,0.7164
+11,merA_28,0.4526
+11,merA_28,0.2728
+11,merA_28,0.5985
+11,merA_ref,0.5304
+11,merA_ref,0.7256
+11,merA_ref,0.2501
+11,merA_ref,0.5363
+11,Empty vector,0.0874
+11,Empty vector,0.089
+11,Empty vector,0.0919
+11,Empty vector,0.1103
+11,Empty vector,0.09
+11,Empty vector,0.0913
+11,Empty vector,0.09
+11,Empty vector,0.0886
+12,merA_28,0.747
+12,merA_28,0.5489
+12,merA_28,0.3138
+12,merA_28,0.6723
+12,merA_ref,0.6011
+12,merA_ref,0.7545
+12,merA_ref,0.3309
+12,merA_ref,0.524
+12,Empty vector,0.0871
+12,Empty vector,0.0895
+12,Empty vector,0.0928
+12,Empty vector,0.0944
+12,Empty vector,0.0905
+12,Empty vector,0.0915
+12,Empty vector,0.0903
+12,Empty vector,0.0894
+13,merA_28,0.7414
+13,merA_28,0.6278
+13,merA_28,0.3786
+13,merA_28,0.7347
+13,merA_ref,0.6648
+13,merA_ref,0.8158
+13,merA_ref,0.4086
+13,merA_ref,0.5124
+13,Empty vector,0.0859
+13,Empty vector,0.089
+13,Empty vector,0.0925
+13,Empty vector,0.0935
+13,Empty vector,0.0897
+13,Empty vector,0.0906
+13,Empty vector,0.0898
+13,Empty vector,0.0901
+14,merA_28,0.7652
+14,merA_28,0.7074
+14,merA_28,0.463
+14,merA_28,0.7486
+14,merA_ref,0.6763
+14,merA_ref,0.8628
+14,merA_ref,0.5
+14,merA_ref,0.4758
+14,Empty vector,0.0837
+14,Empty vector,0.1053
+14,Empty vector,0.1106
+14,Empty vector,0.0949
+14,Empty vector,0.0907
+14,Empty vector,0.1089
+14,Empty vector,0.1111
+14,Empty vector,0.0929
+15,merA_28,0.8259
+15,merA_28,0.7572
+15,merA_28,0.5236
+15,merA_28,0.8235
+15,merA_ref,0.7049
+15,merA_ref,0.915
+15,merA_ref,0.5354
+15,merA_ref,0.7816
+15,Empty vector,0.0836
+15,Empty vector,0.1107
+15,Empty vector,0.0909
+15,Empty vector,0.1136
+15,Empty vector,0.0897
+15,Empty vector,0.09
+15,Empty vector,0.0942
+15,Empty vector,0.0905
+16,merA_28,0.8562
+16,merA_28,0.7762
+16,merA_28,0.5934
+16,merA_28,0.8917
+16,merA_ref,0.7462
+16,merA_ref,0.9409
+16,merA_ref,0.5692
+16,merA_ref,0.7058
+16,Empty vector,0.0831
+16,Empty vector,0.0916
+16,Empty vector,0.0912
+16,Empty vector,0.1148
+16,Empty vector,0.109
+16,Empty vector,0.0929
+16,Empty vector,0.0919
+16,Empty vector,0.0896
+17,merA_28,0.9289
+17,merA_28,0.7924
+17,merA_28,0.683
+17,merA_28,0.9754
+17,merA_ref,0.7981
+17,merA_ref,1.036
+17,merA_ref,0.6597
+17,merA_ref,0.6614
+17,Empty vector,0.0824
+17,Empty vector,0.0897
+17,Empty vector,0.09
+17,Empty vector,0.0996
+17,Empty vector,0.0993
+17,Empty vector,0.101
+17,Empty vector,0.0893
+17,Empty vector,0.0884
+18,merA_28,0.9508
+18,merA_28,0.8368
+18,merA_28,0.7145
+18,merA_28,1.0202
+18,merA_ref,0.8373
+18,merA_ref,1.0271
+18,merA_ref,0.696
+18,merA_ref,0.6715
+18,Empty vector,0.0809
+18,Empty vector,0.0874
+18,Empty vector,0.0881
+18,Empty vector,0.0959
+18,Empty vector,0.0955
+18,Empty vector,0.1095
+18,Empty vector,0.0894
+18,Empty vector,0.0853
+19,merA_28,1.0011
+19,merA_28,0.8808
+19,merA_28,0.7589
+19,merA_28,0.9631
+19,merA_ref,0.9113
+19,merA_ref,1.059
+19,merA_ref,0.7204
+19,merA_ref,0.7942
+19,Empty vector,0.0817
+19,Empty vector,0.0875
+19,Empty vector,0.0884
+19,Empty vector,0.0935
+19,Empty vector,0.096
+19,Empty vector,0.1002
+19,Empty vector,0.0906
+19,Empty vector,0.0859
+20,merA_28,1.0321
+20,merA_28,0.9361
+20,merA_28,0.8093
+20,merA_28,1.008
+20,merA_ref,0.963
+20,merA_ref,1.1264
+20,merA_ref,0.7833
+20,merA_ref,1.2047
+20,Empty vector,0.0804
+20,Empty vector,0.0869
+20,Empty vector,0.0873
+20,Empty vector,0.0916
+20,Empty vector,0.0939
+20,Empty vector,0.1012
+20,Empty vector,0.0898
+20,Empty vector,0.0852
+21,merA_28,1.065
+21,merA_28,0.9828
+21,merA_28,0.8526
+21,merA_28,1.0268
+21,merA_ref,0.9993
+21,merA_ref,1.1487
+21,merA_ref,0.8924
+21,merA_ref,1.3128
+21,Empty vector,0.0825
+21,Empty vector,0.0869
+21,Empty vector,0.089
+21,Empty vector,0.0894
+21,Empty vector,0.0921
+21,Empty vector,0.0964
+21,Empty vector,0.0922
+21,Empty vector,0.0894
+22,merA_28,1.2115
+22,merA_28,1.0982
+22,merA_28,0.8906
+22,merA_28,1.2516
+22,merA_ref,1.1429
+22,merA_ref,1.3356
+22,merA_ref,0.9664
+22,merA_ref,0.8154
+22,Empty vector,0.0812
+22,Empty vector,0.0891
+22,Empty vector,0.0976
+22,Empty vector,0.0903
+22,Empty vector,0.0979
+22,Empty vector,0.0954
+22,Empty vector,0.0915
+22,Empty vector,0.1143
+23,merA_28,1.366
+23,merA_28,1.1537
+23,merA_28,0.9229
+23,merA_28,1.2345
+23,merA_ref,1.2162
+23,merA_ref,1.4216
+23,merA_ref,0.9579
+23,merA_ref,0.8546
+23,Empty vector,0.0783
+23,Empty vector,0.0962
+23,Empty vector,0.11
+23,Empty vector,0.0871
+23,Empty vector,0.0943
+23,Empty vector,0.0922
+23,Empty vector,0.0902
+23,Empty vector,0.1167
+24,merA_28,1.4357
+24,merA_28,1.1816
+24,merA_28,1.0365
+24,merA_28,1.2952
+24,merA_ref,1.3753
+24,merA_ref,1.432
+24,merA_ref,1.2267
+24,merA_ref,0.7925
+24,Empty vector,0.0761
+24,Empty vector,0.1011
+24,Empty vector,0.1133
+24,Empty vector,0.0888
+24,Empty vector,0.0961
+24,Empty vector,0.0929
+24,Empty vector,0.0932
+24,Empty vector,0.1179
