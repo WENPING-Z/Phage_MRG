@@ -1,0 +1,188 @@
+,value,x,stratum
+1,1,X1public_taxo,Actinobacteriota
+4,4,X1public_taxo,Pseudomonadota
+5,5,X1public_taxo,Verrucomicrobiota
+6,6,X1public_taxo,Pseudomonadota
+7,7,X1public_taxo,Pseudomonadota
+8,8,X1public_taxo,Pseudomonadota
+11,11,X1public_taxo,Myxococcota
+12,12,X1public_taxo,Myxococcota
+15,15,X1public_taxo,Pseudomonadota
+16,16,X1public_taxo,Pseudomonadota
+17,17,X1public_taxo,Pseudomonadota
+18,18,X1public_taxo,Pseudomonadota
+19,19,X1public_taxo,Pseudomonadota
+20,20,X1public_taxo,Pseudomonadota
+21,21,X1public_taxo,Pseudomonadota
+22,22,X1public_taxo,Pseudomonadota
+23,23,X1public_taxo,Pseudomonadota
+24,24,X1public_taxo,Pseudomonadota
+25,25,X1public_taxo,Pseudomonadota
+26,26,X1public_taxo,Pseudomonadota
+27,27,X1public_taxo,Pseudomonadota
+28,28,X1public_taxo,Pseudomonadota
+29,29,X1public_taxo,Pseudomonadota
+30,30,X1public_taxo,Pseudomonadota
+31,31,X1public_taxo,Pseudomonadota
+32,32,X1public_taxo,Pseudomonadota
+33,33,X1public_taxo,Pseudomonadota
+34,34,X1public_taxo,Pseudomonadota
+35,35,X1public_taxo,Pseudomonadota
+36,36,X1public_taxo,Pseudomonadota
+37,37,X1public_taxo,Pseudomonadota
+38,38,X1public_taxo,Pseudomonadota
+39,39,X1public_taxo,Pseudomonadota
+40,40,X1public_taxo,Pseudomonadota
+41,41,X1public_taxo,Pseudomonadota
+42,42,X1public_taxo,Pseudomonadota
+43,43,X1public_taxo,Pseudomonadota
+44,44,X1public_taxo,Pseudomonadota
+45,45,X1public_taxo,Pseudomonadota
+46,46,X1public_taxo,Pseudomonadota
+47,47,X1public_taxo,Pseudomonadota
+51,51,X1public_taxo,Pseudomonadota
+52,52,X1public_taxo,Pseudomonadota
+53,53,X1public_taxo,Pseudomonadota
+54,54,X1public_taxo,Pseudomonadota
+55,55,X1public_taxo,Pseudomonadota
+56,56,X1public_taxo,Pseudomonadota
+57,57,X1public_taxo,Pseudomonadota
+58,58,X1public_taxo,Pseudomonadota
+59,59,X1public_taxo,Pseudomonadota
+60,60,X1public_taxo,Pseudomonadota
+61,61,X1public_taxo,Pseudomonadota
+62,62,X1public_taxo,Pseudomonadota
+78,78,X1public_taxo,Pseudomonadota
+79,79,X1public_taxo,Pseudomonadota
+81,81,X1public_taxo,Patescibacteria
+82,82,X1public_taxo,Firmicutes
+83,83,X1public_taxo,Firmicutes
+84,84,X1public_taxo,Firmicutes
+85,85,X1public_taxo,Firmicutes
+86,86,X1public_taxo,Firmicutes
+87,87,X1public_taxo,Firmicutes
+88,88,X1public_taxo,Firmicutes
+89,89,X1public_taxo,Firmicutes
+90,90,X1public_taxo,Firmicutes
+91,91,X1public_taxo,Firmicutes
+92,92,X1public_taxo,Firmicutes
+93,93,X1public_taxo,Firmicutes
+94,94,X1public_taxo,Firmicutes
+95,95,X1public_taxo,Firmicutes
+96,96,X1public_taxo,Firmicutes
+97,97,X1public_taxo,Firmicutes
+98,98,X1public_taxo,Firmicutes
+99,99,X1public_taxo,Firmicutes
+100,100,X1public_taxo,Firmicutes
+101,101,X1public_taxo,Firmicutes
+102,102,X1public_taxo,Pseudomonadota
+103,1,X2virus,Cu
+104,2,X2virus,Multi
+106,4,X2virus,Multi
+107,5,X2virus,Multi
+108,6,X2virus,Hg
+109,7,X2virus,As
+113,11,X2virus,Cu
+116,14,X2virus,Multi
+117,15,X2virus,Multi
+130,28,X2virus,Multi
+150,48,X2virus,Hg
+153,51,X2virus,As
+180,78,X2virus,As
+182,80,X2virus,Multi
+183,81,X2virus,Cu
+184,82,X2virus,Te
+188,86,X2virus,Al
+204,102,X2virus,Cu
+206,2,X3CN_taxo,Actinobacteriota
+207,3,X3CN_taxo,Actinobacteriota
+208,4,X3CN_taxo,Pseudomonadota
+209,5,X3CN_taxo,Verrucomicrobiota
+211,7,X3CN_taxo,Pseudomonadota
+212,8,X3CN_taxo,Pseudomonadota
+213,9,X3CN_taxo,Pseudomonadota
+214,10,X3CN_taxo,Pseudomonadota
+215,11,X3CN_taxo,Myxococcota
+216,12,X3CN_taxo,Myxococcota
+217,13,X3CN_taxo,Pseudomonadota
+218,14,X3CN_taxo,Pseudomonadota
+219,15,X3CN_taxo,Pseudomonadota
+220,16,X3CN_taxo,Pseudomonadota
+221,17,X3CN_taxo,Pseudomonadota
+252,48,X3CN_taxo,Gemmatimonadota
+253,49,X3CN_taxo,Gemmatimonadota
+254,50,X3CN_taxo,Gemmatimonadota
+255,51,X3CN_taxo,Pseudomonadota
+256,52,X3CN_taxo,Pseudomonadota
+257,53,X3CN_taxo,Pseudomonadota
+258,54,X3CN_taxo,Pseudomonadota
+259,55,X3CN_taxo,Pseudomonadota
+260,56,X3CN_taxo,Pseudomonadota
+261,57,X3CN_taxo,Pseudomonadota
+262,58,X3CN_taxo,Pseudomonadota
+263,59,X3CN_taxo,Pseudomonadota
+264,60,X3CN_taxo,Pseudomonadota
+265,61,X3CN_taxo,Pseudomonadota
+266,62,X3CN_taxo,Pseudomonadota
+267,63,X3CN_taxo,Pseudomonadota
+268,64,X3CN_taxo,Pseudomonadota
+269,65,X3CN_taxo,Pseudomonadota
+270,66,X3CN_taxo,Pseudomonadota
+271,67,X3CN_taxo,Pseudomonadota
+272,68,X3CN_taxo,Pseudomonadota
+273,69,X3CN_taxo,Pseudomonadota
+274,70,X3CN_taxo,Pseudomonadota
+275,71,X3CN_taxo,Pseudomonadota
+276,72,X3CN_taxo,Pseudomonadota
+277,73,X3CN_taxo,Pseudomonadota
+278,74,X3CN_taxo,Pseudomonadota
+279,75,X3CN_taxo,Pseudomonadota
+280,76,X3CN_taxo,Pseudomonadota
+281,77,X3CN_taxo,Pseudomonadota
+284,80,X3CN_taxo,Chloroflexota
+308,2,X4CN_habitat,Farmland
+309,3,X4CN_habitat,Forest
+310,4,X4CN_habitat,Mine wasteland
+311,5,X4CN_habitat,Mine wasteland
+313,7,X4CN_habitat,Mine wasteland
+314,8,X4CN_habitat,Farmland
+315,9,X4CN_habitat,Forest
+316,10,X4CN_habitat,Forest
+317,11,X4CN_habitat,Mine wasteland
+318,12,X4CN_habitat,Mine wasteland
+319,13,X4CN_habitat,Mine wasteland
+320,14,X4CN_habitat,Mine wasteland
+321,15,X4CN_habitat,Mine wasteland
+322,16,X4CN_habitat,Mine wasteland
+323,17,X4CN_habitat,Mine wasteland
+354,48,X4CN_habitat,Farmland
+355,49,X4CN_habitat,Farmland
+356,50,X4CN_habitat,Farmland
+357,51,X4CN_habitat,Grassland
+358,52,X4CN_habitat,Forest
+359,53,X4CN_habitat,Farmland
+360,54,X4CN_habitat,Farmland
+361,55,X4CN_habitat,Farmland
+362,56,X4CN_habitat,Mine wasteland
+363,57,X4CN_habitat,Mine wasteland
+364,58,X4CN_habitat,Forest
+365,59,X4CN_habitat,Mine wasteland
+366,60,X4CN_habitat,Mine wasteland
+367,61,X4CN_habitat,Forest
+368,62,X4CN_habitat,Mine wasteland
+369,63,X4CN_habitat,Farmland
+370,64,X4CN_habitat,Forest
+371,65,X4CN_habitat,Forest
+372,66,X4CN_habitat,Grassland
+373,67,X4CN_habitat,Forest
+374,68,X4CN_habitat,Mine wasteland
+375,69,X4CN_habitat,Mine wasteland
+376,70,X4CN_habitat,Mine wasteland
+377,71,X4CN_habitat,Forest
+378,72,X4CN_habitat,Forest
+379,73,X4CN_habitat,Mine wasteland
+380,74,X4CN_habitat,Forest
+381,75,X4CN_habitat,Mine wasteland
+382,76,X4CN_habitat,Grassland
+383,77,X4CN_habitat,Forest
+386,80,X4CN_habitat,Forest
