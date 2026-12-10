@@ -1,0 +1,203 @@
+library(ggplot2)
+library(ggbreak)
+library(ggpubr)
+library(readxl)
+
+
+# Source data=====================================================================================
+setwd("F:/PHD/1-病毒/artical_writing/NSR送审/NSR返修/code/fig1/source_data")
+
+
+# Fig. 1A Number of viral MRGs detected in China soil metagenome dataset==========================
+As <- read.csv("As.csv")
+P_As <- ggplot(As, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c('#2F61B5','#AF99FF','#FFB274','#00A8E8', '#FF7D8A' ))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,4))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), 
+        strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 18, color = "black", face = "bold.italic",angle = 30,hjust = 1), 
+        axis.text.y = element_text(size = 16, color = "black"),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_As
+
+Cu <- read.csv("Cu.csv")
+P_Cu <- ggplot(Cu, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c('#2F61B5','#AF99FF','#FFB274','#00A8E8', '#FF7D8A' ))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,4))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 18, color = "black", face = "bold.italic",angle = 30,hjust = 1), 
+        axis.text.y = element_text(size = 16, color = "black"),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_Cu
+
+Hg <- read.csv("Hg.csv")
+P_Hg <- ggplot(Hg, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c('#2F61B5','#AF99FF','#FFB274','#00A8E8', '#FF7D8A'))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,4))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 18, color = "black", face = "bold.italic",angle = 30,hjust = 1), 
+        axis.text.y = element_text(size = 16, color = "black"),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_Hg
+
+Multi <- read.csv("Multi.csv")
+P_Multi <- ggplot(Multi, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c('#2F61B5','#AF99FF','#FFB274','#00A8E8', '#FF7D8A' ))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,4))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 18, color = "black", face = "bold.italic",angle = 30,hjust = 1), 
+        axis.text.y = element_text(size = 16, color = "black"),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_Multi
+
+Zn <- read.csv("Zn.csv")
+P_Zn <- ggplot(Zn, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c('#2F61B5','#AF99FF','#FFB274','#00A8E8', '#FF7D8A' ))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,4))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 18, color = "black", face = "bold.italic",angle = 30,hjust = 1), 
+        axis.text.y = element_text(size = 16, color = "black"),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_Zn
+
+P_A <- ggarrange(P_As, P_Cu, P_Hg, P_Multi, P_Zn, nrow = 1, ncol = 5, widths = c(4,5,1.5,5,1.5))
+P_A
+
+
+# Fig. 1B Number of viral MRGs detected in global public viral dataset==========================
+Al_checkv <- read.csv("Al_checkv.csv")
+P_Al_checkv <- ggplot(Al_checkv, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c('#7F7F7F','#AF99FF','#FFB274' ))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,4))+
+  scale_y_continuous(breaks = c(0,1,2,3,4))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 18, color = "black", face = "bold.italic",angle = 30,hjust = 1), 
+        axis.text.y = element_text(size = 16, color = "black"),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_Al_checkv
+
+Cr_checkv <- read.csv("Cr_checkv.csv")
+P_Cr_checkv <- ggplot(Cr_checkv, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c('#7F7F7F','#AF99FF','#FFB274' ))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,4))+
+  scale_y_continuous(breaks = c(0,1,2,3,4))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 18, color = "black", face = "bold.italic",angle = 30,hjust = 1), 
+        axis.text.y = element_text(size = 16, color = "black"),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_Cr_checkv
+
+Cu_checkv <- read.csv("Cu_checkv.csv")
+P_Cu_checkv <- ggplot(Cu_checkv, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c('#7F7F7F','#AF99FF','#FFB274' ))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,4))+
+  scale_y_continuous(breaks = c(0,1,2,3,4))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 18, color = "black", face = "bold.italic",angle = 30,hjust = 1), 
+        axis.text.y = element_text(size = 16, color = "black"),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_Cu_checkv
+
+Te_checkv <- read.csv("Te_checkv.csv")
+P_Te_checkv <- ggplot(Te_checkv, aes(x = gene_name, weight = count, fill = habitat)) +
+  geom_bar(position = 'stack', width = 0.6) +
+  facet_wrap(~type, scales = 'free_x', ncol = 2) +
+  scale_fill_manual(values =  rev(c('#7F7F7F','#AF99FF','#FFB274' ))) +
+  labs(x = NULL, y = NULL) +
+  coord_cartesian(ylim = c(0,4))+
+  scale_y_continuous(breaks = c(0,1,2,3,4))+
+  theme_bw()+
+  theme(panel.grid = element_blank(), panel.background = element_rect(color = 'black', fill = 'transparent'), strip.text = element_text(size = 20, face = "bold")) +
+  theme(axis.text.x = element_text(size = 18, color = "black", face = "bold.italic",angle = 30,hjust = 1), 
+        axis.text.y = element_text(size = 16, color = "black"),
+        axis.title = element_text(size = 18, face = "bold"), 
+        legend.title = element_blank(), 
+        legend.position = "NULL",
+        legend.text = element_text(size = 20))
+P_Te_checkv
+
+P_B <- ggarrange(P_Al_checkv, P_Cr_checkv, P_Cu_checkv, P_Te_checkv, nrow = 1, ncol = 4, widths = c(1,1,1,1))
+P_B
+
+P_all <- ggarrange(P_CN, P_checkv, nrow = 1, ncol = 2, widths = c(5.5,2))
+P_all
+
+# Legend===================================================================================
+library(paletteer) 
+habitat_color <- 
+  cbind.data.frame(
+    habitat = c("Farmland","Forest","Mine wasteland",
+               "Host","Aquatic","Unknown"),
+    color = c("#FF7D8A","#00A8E8","#2F61B5","#AF99FF","#FFB274","#7F7F7F"),
+    stringsAsFactors=F) 
+
+colors <- sapply(habitat_color$habitat,
+                 function(x) habitat_color$color[which(habitat_color$habitat == x)])
+
+habitat_leg <- 
+  ggplot(habitat_color) +
+  geom_tile(aes(x=habitat, y=0, fill=habitat), shape=21, size=3) +
+  theme_void() +
+  theme(legend.position="right") + guides(fill = guide_legend(ncol = 1)) +
+  scale_fill_manual(values = colors)
+habitat_leg
+
+# Genomic organization diagrams of MRG-carrying vOTUs were visualized through VectorNTI.
+# All raw images generated by R and Vector NTI were ultimately polished in Adobe Illustrator.
+
